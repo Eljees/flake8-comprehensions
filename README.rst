@@ -74,18 +74,19 @@ For example:
 * Rewrite ``set([f(x) for x in foo])`` as ``{f(x) for x in foo}``
 * Rewrite ``dict([(x, f(x)) for x in foo])`` as ``{x: f(x) for x in foo}``
 
-C405-406: Unnecessary ``<list/tuple>`` literal - rewrite as a ``<set/dict>`` literal.
--------------------------------------------------------------------------------------
+C405-406: Unnecessary literal inside ``set`` or ``dict``.
+---------------------------------------------------------
 
-* C405 Unnecessary ``<list/tuple>`` literal - rewrite as a set literal.
+* C405 Unnecessary ``<list/tuple>`` literal - rewrite as a set literal, or unnecessary set literal - remove the outer call to ``set()``.
 * C406 Unnecessary ``<list/tuple>`` literal - rewrite as a dict literal.
 
-It's unnecessary to use a list or tuple literal within a call to ``set`` or ``dict``.
+It's unnecessary to use a list, tuple, or set literal within a call to ``set`` or ``dict``.
 For example:
 
 * Rewrite ``set([1, 2])`` as ``{1, 2}``
 * Rewrite  ``set((1, 2))`` as ``{1, 2}``
 * Rewrite ``set([])`` as ``set()``
+* Rewrite ``set({1, 2})`` as ``{1, 2}``
 * Rewrite ``dict([(1, 2)])`` as ``{1: 2}``
 * Rewrite ``dict(((1, 2),))`` as ``{1: 2}``
 * Rewrite ``dict([])`` as ``{}``

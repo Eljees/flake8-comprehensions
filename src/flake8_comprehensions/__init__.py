@@ -148,7 +148,7 @@ class ComprehensionChecker:
 
                 elif (
                     num_positional_args == 1
-                    and isinstance(node.args[0], (ast.Tuple, ast.List))
+                    and isinstance(node.args[0], (ast.Tuple, ast.List, ast.Set))
                     and (
                         node.func.id in ("tuple", "list", "set")
                         or (
@@ -160,7 +160,10 @@ class ComprehensionChecker:
                         )
                     )
                 ):
-                    suffix = "rewrite as a {func} literal."
+                    if node.func.id == "set" and isinstance(node.args[0], ast.Set):
+                        suffix = "remove the outer call to set()."
+                    else:
+                        suffix = "rewrite as a {func} literal."
                     msg_key = {
                         "tuple": "C409",
                         "list": "C410",

@@ -272,6 +272,13 @@ def test_C405_pass(code, flake8_path):
                 + "literal."
             ],
         ),
+        (
+            "foo = set({1, 2})",
+            [
+                "./example.py:1:7: C405 Unnecessary set literal - remove the outer "
+                + "call to set()."
+            ],
+        ),
     ],
 )
 def test_C405_fail(code, failures, flake8_path):
